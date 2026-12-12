@@ -1,0 +1,614 @@
+/* ==========================================================================
+   Brinson Library Self-Service Portal — design.css
+   ========================================================================== */
+
+:root {
+    --bg-canvas: #f4f6f9;
+    --bg-surface: #ffffff;
+    --bg-subtle: #eef2f6;
+    --bg-header: #0f2342;
+    --bg-header-accent: #183663;
+
+    --text-primary: #142033;
+    --text-secondary: #4a5b73;
+    --text-muted: #6c7c93;
+    --text-inverse: #ffffff;
+
+    --accent-navy: #0f2342;
+    --accent-navy-hover: #1a3a6b;
+    --accent-gold: #c4932b;
+    --accent-gold-soft: #fdf7e8;
+
+    --border-light: #dce3ec;
+    --border-medium: #c5d0de;
+
+    --success-bg: #e8f6ee;
+    --success-border: #2e8555;
+    --success-text: #185c37;
+
+    --error-bg: #fdecec;
+    --error-border: #c53030;
+    --error-text: #8b1e1e;
+
+    --warn-bg: #fff6e5;
+    --warn-text: #8a5300;
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 14px;
+
+    --shadow-sm: 0 2px 6px rgba(15, 35, 66, 0.06);
+    --shadow-md: 0 8px 24px rgba(15, 35, 66, 0.10);
+    --shadow-lg: 0 18px 42px rgba(15, 35, 66, 0.22);
+
+    --font-sans: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* Base & Reset */
+*,
+*::before,
+*::after {
+    bo5x-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100%;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    color: var(--text-primary);
+    background-color: var(--bg-canvas);
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+}
+
+/* Top Navigation Bar */
+nav {
+    background: linear-gradient(135deg, var(--bg-header) 0%, var(--bg-header-accent) 100%);
+    color: var(--text-inverse);
+    border-bottom: 3px solid var(--accent-gold);
+    box-shadow: var(--shadow-sm);
+}
+
+nav > div {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 24px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+nav img {
+    height: 40px;
+    width: auto;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-surface);
+    padding: 3px;
+    object-fit: contain;
+}
+
+nav span {
+    font-size: 1.05rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    color: var(--text-inverse);
+    margin-right: auto;
+}
+
+nav a {
+    color: #f8fafc;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    padding: 7px 13px;
+    border-radius: var(--radius-sm);
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+nav a:hover,
+nav a:focus-visible {
+    background-color: var(--accent-gold);
+    border-color: var(--accent-gold);
+    color: var(--accent-navy);
+    outline: none;
+}
+
+nav hr {
+    display: none;
+}
+
+/* Main Content Shell */
+main {
+    flex: 1 0 auto;
+    width: 100%;
+    max-width: 1200px;
+    margin: 28px auto;
+    padding: 0 24px;
+}
+
+h1,
+h2,
+h3 {
+    margin-top: 0;
+    color: var(--accent-navy);
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 1.75rem;
+    font-weight: 700;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid var(--border-light);
+}
+
+h2 {
+    font-size: 1.25rem;
+    font-weight: 650;
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+h2::before {
+    content: "";
+    display: inline-block;
+    width: 4px;
+    height: 20px;
+    border-radius: 2px;
+    background-color: var(--accent-gold);
+}
+
+h3 {
+    font-size: 1.12rem;
+    font-weight: 650;
+    margin-bottom: 10px;
+}
+
+p {
+    color: var(--text-secondary);
+    margin-top: 0;
+    margin-bottom: 14px;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid var(--border-light);
+    margin: 26px 0;
+}
+
+/* Section Cards */
+section {
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-lg);
+    padding: 22px 24px;
+    box-shadow: var(--shadow-sm);
+    margin-bottom: 22px;
+}
+
+/* Mode Switcher & Action Links */
+main > div:first-of-type a {
+    display: inline-block;
+    padding: 8px 14px;
+    margin: 2px 4px 6px 0;
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: var(--accent-navy);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-medium);
+    transition: all 0.16s ease;
+}
+
+main > div:first-of-type a:hover,
+main > div:first-of-type a:focus-visible {
+    background-color: var(--accent-navy);
+    border-color: var(--accent-navy);
+    color: var(--text-inverse);
+    outline: none;
+}
+
+/* Status & Error Banners */
+[role="status"],
+[role="alert"] {
+    padding: 13px 16px;
+    border-radius: var(--radius-md);
+    margin-bottom: 18px;
+    font-size: 0.95rem;
+}
+
+[role="status"] {
+    background-color: var(--success-bg);
+    border: 1px solid var(--success-border);
+    border-left: 5px solid var(--success-border);
+    color: var(--success-text);
+}
+
+[role="alert"] {
+    background-color: var(--error-bg);
+    border: 1px solid var(--error-border);
+    border-left: 5px solid var(--error-border);
+    color: var(--error-text);
+}
+
+/* Forms & Kiosk Touch Inputs */
+form {
+    margin: 0;
+}
+
+label {
+    font-weight: 600;
+    color: var(--text-primary);
+    font-size: 0.94rem;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="number"],
+input[type="date"],
+select {
+    width: 100%;
+    max-width: 420px;
+    min-height: 42px;
+    padding: 8px 12px;
+    font-family: var(--font-sans);
+    font-size: 0.96rem;
+    color: var(--text-primary);
+    background-color: var(--bg-surface);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-sm);
+    transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+
+/* Compact inline inputs inside tables */
+td form input[type="password"],
+td form input[type="text"],
+td form input[type="number"] {
+    width: auto;
+    max-width: 170px;
+    min-height: 36px;
+    padding: 5px 9px;
+    font-size: 0.88rem;
+}
+
+/* Filter bar inputs */
+form[method="get"] input[type="text"],
+form[method="get"] select {
+    display: inline-block;
+    width: auto;
+    min-width: 190px;
+    margin-right: 10px;
+    margin-bottom: 8px;
+}
+
+input:focus,
+select:focus {
+    outline: none;
+    border-color: var(--accent-navy);
+    box-shadow: 0 0 0 3px rgba(15, 35, 66, 0.14);
+}
+
+input[type="radio"] {
+    accent-color: var(--accent-navy);
+    transform: scale(1.1);
+    margin-right: 4px;
+}
+
+td label:has(input[type="radio"]) {
+    font-weight: 500;
+    margin-right: 16px;
+    cursor: pointer;
+}
+
+/* Buttons */
+button,
+input[type="submit"],
+input[type="reset"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 40px;
+    padding: 8px 18px;
+    font-family: var(--font-sans);
+    font-size: 0.93rem;
+    font-weight: 600;
+    color: var(--text-inverse);
+    background-color: var(--accent-navy);
+    border: 1px solid var(--accent-navy);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    transition: background-color 0.16s ease, transform 0.08s ease;
+}
+
+button:hover,
+button:focus-visible {
+    background-color: var(--accent-navy-hover);
+    border-color: var(--accent-navy-hover);
+    outline: none;
+}
+
+button:active {
+    transform: translateY(1px);
+}
+
+button[type="reset"],
+button[type="button"][onclick*="close"] {
+    background-color: var(--bg-subtle);
+    color: var(--text-primary);
+    border-color: var(--border-medium);
+}
+
+button[type="reset"]:hover,
+button[type="button"][onclick*="close"]:hover {
+    background-color: #dfe6ef;
+}
+
+td form button {
+    min-height: 34px;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+}
+
+/* Tables */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    background-color: var(--bg-surface);
+}
+
+/* Form layout tables (label/field pairs) */
+form > table th {
+    width: 220px;
+    text-align: left;
+    vertical-align: middle;
+    background-color: transparent;
+    color: var(--text-primary);
+    border: none;
+    padding: 10px 12px 10px 0;
+}
+
+form > table td {
+    border: none;
+    padding: 8px 0;
+    vertical-align: middle;
+}
+
+form > table tr:hover td {
+    background-color: transparent;
+}
+
+/* Data tables */
+thead th {
+    background-color: var(--accent-navy);
+    color: var(--text-inverse);
+    font-size: 0.88rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    text-align: left;
+    padding: 12px 14px;
+    border-bottom: 2px solid var(--accent-gold);
+}
+
+tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border-light);
+    color: var(--text-primary);
+    font-size: 0.93rem;
+    vertical-align: middle;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f9fbfe;
+}
+
+tbody tr:hover {
+    background-color: var(--accent-gold-soft);
+}
+
+/* Native Return Modal (<dialog>) */
+dialog#returnModal {
+    width: 100%;
+    max-width: 520px;
+    padding: 0;
+    border: 1px solid var(--border-medium);
+    border-top: 4px solid var(--accent-gold);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-lg);
+}
+
+dialog#returnModal::backdrop {
+    background-color: rgba(15, 35, 66, 0.58);
+    backdrop-filter: blur(2px);
+}
+
+dialog#returnModal form {
+    padding: 22px 24px;
+}
+
+dialog#returnModal table th {
+    width: 155px;
+    padding: 8px 10px 8px 0;
+}
+
+dialog#returnModal table td {
+    padding: 6px 0;
+}
+
+dialog#returnModal input {
+    max-width: 100%;
+}
+
+/* Footer */
+footer {
+    flex-shrink: 0;
+    background-color: var(--bg-header);
+    color: #cbd5e1;
+    text-align: center;
+    padding: 16px 24px;
+    font-size: 0.88rem;
+    border-top: 2px solid var(--accent-gold);
+}
+/* Optional Hero Banner Card */
+.hero-banner {
+    position: relative;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    border: 1px solid var(--border-light);
+    box-shadow: var(--shadow-md);
+    margin-bottom: 22px;
+    max-height: 220px;
+}
+
+.hero-banner img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        rgba(15, 35, 66, 0.86) 0%,
+        rgba(15, 35, 66, 0.52) 55%,
+        rgba(15, 35, 66, 0.20) 100%
+    );
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 28px;
+    color: var(--text-inverse);
+}
+
+.hero-banner-overlay h1,
+.hero-banner-overlay h2,
+.hero-banner-overlay p {
+    color: var(--text-inverse);
+    border: none;
+    margin: 0 0 6px 0;
+    padding: 0;
+}
+
+.hero-banner-overlay h2::before {
+    display: none;
+}
+
+.hero-banner-overlay p {
+    font-size: 0.95rem;
+    color: #e2e8f0;
+    max-width: 620px;
+}
+.portal-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 12px 0 18px;
+}
+
+.portal-tab,
+.portal-tabs a {
+    display: inline-block;
+    padding: 8px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.portal-tab:hover,
+.portal-tabs a:hover {
+    background-color: #e2e8f0;
+    border-color: #94a3b8;
+}
+
+.portal-tab.is-active,
+.portal-tab.active,
+.portal-tabs a.is-active,
+.portal-tabs a.active,
+.portal-tabs a[aria-current="page"] {
+    background-color: #0b2c4d;
+    border-color: #0b2c4d;
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    nav > div {
+        padding: 12px 16px;
+    }
+
+    main {
+        padding: 0 14px;
+        margin: 18px auto;
+    }
+
+    section {
+        padding: 16px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    form > table th {
+        width: 140px;
+        font-size: 0.88rem;
+    }
+}
+
+/* Print Rules for receipt.php */
+@media print {
+    nav,
+    footer,
+    .no-print,
+    button {
+        display: none !important;
+    }
+
+    body,
+    main,
+    section,
+    table {
+        background: #ffffff !important;
+        color: #000000 !important;
+        box-shadow: none !important;
+        border: none !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        max-width: 100% !important;
+    }
+
+    th,
+    td {
+        border: 1px solid #333333 !important;
+        padding: 8px !important;
+        color: #000000 !important;
+        background: #ffffff !important;
+    }
+}
